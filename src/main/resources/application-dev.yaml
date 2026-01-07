@@ -1,0 +1,13 @@
+eureka:
+  instance:
+    prefer-ip-address: true   #the service needs to be accessed by its IP directly (e.g., in a Kubernetes cluster).
+    hostname: eureka-0
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka-0.eureka-service.default.svc.cluster.local:8761/eureka
+
+
+#The prefer-ip-address: true setting tells Eureka to prefer using the IP address instead of the hostname for registering and communicating with the service.
+#This is useful in environments where DNS resolution might not be reliable or the service needs to be accessed by its IP directly (e.g., in a Kubernetes cluster).
